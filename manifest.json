@@ -1,0 +1,15 @@
+{
+    "name": "まるぽりん",
+    "short_name": "まるぽりん",
+    "theme_color": "#ffb1c8",
+    "background_color": "#ffb1c8",
+    "display": "standalone",
+    "start_url": "/login",
+    "icons": [
+        {
+            "src": "/assets/images/favicon.png",
+            "sizes": "100x100",
+            "type": "image/png"
+        }
+    ]
+}

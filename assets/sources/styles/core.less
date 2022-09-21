@@ -1,0 +1,298 @@
+@import "variable.less";
+
+html, body {
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    margin: 0px;
+    font-family: "Noto Sans JP", Arial, Helvetica, sans-serif;
+
+    background-color: @background-color;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    &.centering {
+        text-align: center;
+
+        min-width: 300px;
+        max-width: 70%;
+
+        margin: auto;
+    }
+}
+svg {
+    fill: currentColor;
+}
+
+button {
+    div, span, p {
+        color: @font-color;
+        fill: @font-color;
+    }
+}
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0px;
+}
+
+/* iOS・Safari on Macでのデフォルトスタイルをリセット */
+input, select {
+    -webkit-appearance: none;
+    appearance: none;
+}
+input[type="submit"],
+input[type="button"] {
+    border-radius: 0;
+    -webkit-box-sizing: content-box;
+    -webkit-appearance: button;
+    appearance: button;
+    border: none;
+    box-sizing: border-box;
+
+    &::-webkit-search-decoration {
+        display: none;
+    }
+
+    &::focus {
+        outline-offset: -2px;
+    }
+}
+
+input::placeholder {
+    color: #bbbbbb;
+}
+
+header {
+    padding: 20px;
+    margin-bottom: 0.5em;
+
+    display: flex;
+    justify-content: space-between;
+
+    nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    img {
+        display: block;
+
+        pointer-events: none;
+        user-select: none;
+        width: 1em;
+        height: 1em;
+    }
+    & > * {
+        align-self: center;
+    }
+
+    & > .dropdown {
+        margin-right: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: #eeeeee;
+        text-align: right;
+        position: relative;
+        min-width: 200px;
+
+        cursor: pointer;
+
+        & > .popup {
+            display: none;
+
+            min-width: ~"calc(100% - 24px)";
+            position: absolute;
+            top: 100%;
+            right: 0px;
+            padding: 10px;
+            background-color: @background-color;
+            border: 2px solid #eeeeee;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        &.show {
+            border-bottom-left-radius: 0px;
+            border-bottom-right-radius: 0px;
+        }
+        &.show > .popup {
+            display: block;
+        }
+    }
+}
+main {
+    // display: flex;
+    // justify-content: flex-start;
+    height: 100%;
+
+    p.title {
+        text-align: center;
+        margin: 30px 0px;
+    }
+
+    // article {
+    //     width: 100%;
+    // }
+}
+.dialog {
+    width: 100%;
+    height: 100%;
+    padding: 0px;
+    background: none;
+    border: none;
+    z-index: 1000;
+    opacity: 1;
+    position: fixed;
+
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateY(-50%) translateX(-50%);
+        background-color: #ffffff;
+
+        z-index: 1000;
+
+        box-shadow: 0px 0px 10px 0px #000000;
+        border-radius: 20px;
+
+        width: 100%;
+        max-width: 500px;
+        max-height: 100%;
+        overflow-y: scroll;
+
+        .container {
+            margin: 2em;
+        }
+    }
+
+    body.dialog-ready & {
+        transition: opacity 250ms;
+    }
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        background-color: fade(@border-color, 50%);
+    }
+    &:not(.open) {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    section {
+        margin: 20px 0px;
+    }
+}
+popup {
+    & > div {
+        position: relative;
+        border-radius: 20px;
+        color: #ffffff;
+        text-align: center;
+        padding: 0.5em 1em;
+        margin: 0.5em;
+        transition: opacity 100ms;
+
+        &.hide {
+            opacity: 0;
+        }
+
+        &.success {
+            @popup-background-color: #00bb00;
+            background-color: @popup-background-color;
+            box-shadow: 0px 0px 0.25em @popup-background-color;
+        }
+        &.error {
+            @popup-background-color: #bb0000;
+            background-color: @popup-background-color;
+            box-shadow: 0px 0px 0.25em @popup-background-color;
+        }
+    }
+
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    pointer-events: none;
+    font-size: 1.5em;
+}
+div.color {
+    overflow-x: scroll;
+    &::-webkit-scrollbar {
+        background-color: fade(#ffffff, 1%);
+    }
+    label {
+        padding: 0px;
+        margin: 0.5em;
+        cursor: pointer;
+        line-height: 100%;
+        font-size: 1.5em;
+        border-radius: 100%;
+        box-shadow: 0px 0px 5px fade(#000000, 50%);
+        display: flex;
+    }
+    form {
+        display: flex;
+        flex-direction: row;
+        margin: 0px auto;
+        width: fit-content;
+        max-width: none !important;
+    }
+    input {
+        padding: 0px;
+        margin: 0px;
+        display: none;
+    }
+    input:checked + svg {
+        visibility: visible;
+    }
+    svg {
+        visibility: hidden;
+        stroke-width: 3;
+        fill: none;
+        width: 1em;
+        height: 1em;
+        padding: 0.5em;
+        path {
+            stroke: var(--user-color-darken) !important;
+        }
+
+        border: 3px solid var(--user-color-darken);
+        border-radius: 100%;
+    }
+}
+.label-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    input {
+        flex: 1;
+        margin: 0.5em 0px !important;
+    }
+}
+.border-box {
+    width: 100%;
+    padding: 1em;
+    border: 1px solid @border-color;
+    border-radius: 10px;
+    margin-top: 2em;
+
+    & > button {
+        margin: 0px auto !important;
+    }
+}

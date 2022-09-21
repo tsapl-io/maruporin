@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^login$ login.php [L]
+RewriteRule ^logout$ logout.php [L]
+RewriteRule ^withdrawal$ withdrawal.php [L]
+RewriteRule ^enquete$ enquete.php [L]

@@ -1,0 +1,33 @@
+RewriteEngine on
+
+RewriteRule ^credential$ api_credential.php [QSA,L]
+RewriteRule ^enquete$ api_enquete.php [QSA,L]
+RewriteRule ^easylogin$ api_easylogin.php [QSA,L]
+RewriteRule ^register$ api_register.php [QSA,L]
+RewriteRule ^ranking$ api_ranking.php [QSA,L]
+RewriteRule ^accounts$ api_accounts.php [QSA,L]
+RewriteRule ^accounts/canuse/(.+)$ api_accounts_canuse_1.php?accountName=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)$ api_accounts_1.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/icon$ api_accounts_1_icon.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/children$ api_accounts_1_children.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/transactions$ api_accounts_1_transactions.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/currencies$ api_accounts_1_currencies.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/currencies/(\d+)$ api_accounts_1_currencies_2.php?accountId=$1&currencyId=$2 [QSA,L]
+RewriteRule ^accounts/(\d+)/products$ api_accounts_1_products.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/products/(\d+)$ api_accounts_1_products_2.php?accountId=$1&productId=$2 [QSA,L]
+RewriteRule ^accounts/(\d+)/requests$ api_accounts_1_requests.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/requests/all$ api_accounts_1_requests.php?accountId=$1&all=true [QSA,L]
+RewriteRule ^accounts/(\d+)/requests/(\d+)$ api_accounts_1_requests_2.php?accountId=$1&requestId=$2 [QSA,L]
+RewriteRule ^accounts/(\d+)/prizes$ api_accounts_1_prizes.php?accountId=$1 [QSA,L]
+RewriteRule ^accounts/(\d+)/prizes/(\d+)$ api_accounts_1_prizes_2.php?accountId=$1&prizeId=$2 [QSA,L]
+RewriteRule ^accounts/(\d+)/gacha$ api_accounts_1_gacha.php?accountId=$1 [QSA,L]
+RewriteRule ^asciiart/([a-zA-Z0-9\-]+)$ api_asciiart.php?asciiartId=$1 [QSA,L]
+
+Header always set Content-Type "application/json"
+ErrorDocument 401 {"status":"UNAUTHORIZED"}
+ErrorDocument 403 {"status":"FORBIDDEN"}
+ErrorDocument 404 {"status":"NOT_FOUND"}
+ErrorDocument 405 {"status":"METHOD_NOT_ALLOWED"}
+ErrorDocument 409 {"status":"CONFLICT"}
+ErrorDocument 500 {"status":"SERVER_ERROR"}
+ErrorDocument 503 {"status":"SERVICE_UNAVAILABLE"}

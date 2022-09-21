@@ -1,0 +1,913 @@
+@import "../variable.less";
+
+:root {
+    --user-color: @user-color;
+}
+
+.enquete {
+    padding: 1em;
+    background-color: #ffeeee;
+    border: 1px solid #ff0000;
+    border-radius: 5px;
+    text-align: center;
+    margin: 0.5em auto;
+}
+button {
+    cursor: pointer;
+
+    &:hover {
+        background-color: fade(#000000, 3%) !important;
+    }
+
+    &:active {
+        background-color: fade(#000000, 8%) !important;
+    }
+}
+input[type="text"], input[type="password"] {
+    outline: none;
+    transition: border-bottom 0.25s;
+
+    &:focus {
+        border-bottom: 1px solid #444444;
+    }
+
+    &.error {
+        border-bottom: 2px solid #aa0000;
+    }
+
+    &.complete {
+        border-bottom: 2px solid #009900;
+    }
+}
+div.card {
+    border-radius: 50px;
+    box-shadow: 0px 0px 10px 0px @border-color;
+    padding: 20px;
+    margin: 20px;
+}
+div.icon-changeable {
+    position: relative;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+
+        opacity: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: fade(#444444, 50%);
+        color: #ffffff;
+        user-select: none;
+        cursor: pointer;
+    }
+    &:hover > .overlay {
+        opacity: 1;
+    }
+}
+section {
+    margin: 1em;
+    padding: 1em;
+    border-radius: 30px;
+    box-shadow: 0px 0px 10px @border-color;
+    background-color: @background-color;
+
+    transition: opacity 100ms;
+    &.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        text-align: center;
+        font-weight: normal;
+    }
+    img {
+        user-select: none;
+        pointer-events: none;
+    }
+
+    div.title {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        width: fit-content;
+
+        button {
+            display: flex;
+            padding: 0px;
+            background: none;
+            border: none;
+            border-radius: 100%;
+            margin-right: 0.5em;
+            cursor: pointer;
+
+            svg {
+                width: 1.5em;
+                height: 1.5em;
+                padding: 10px;
+                fill: black;
+            }
+        }
+    }
+    div.name {
+        display: flex;
+        align-items: center;
+        width: 90%;
+        max-width: 300px;
+        margin: 0px auto;
+        padding: 1em;
+
+        input {
+            text-align: center;
+            width: 100%;
+        }
+        svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            cursor: pointer;
+
+            path {
+                fill: @border-color;
+            }
+        }
+    }
+}
+div.datas {
+    width: 100%;
+    max-width: 400px;
+    margin: 1em auto;
+
+    // box-shadow: 0px 0px 10px fade(#000000, 50%);
+    border: 1px solid @border-color;
+    border-radius: 10px;
+
+    .title {
+        margin: 0.5em 1em;
+    }
+
+    & > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0.5em 1em;
+
+        .left,
+        .right {
+            display: flex;
+            align-items: center;
+        }
+
+        .right {
+            .value {
+                margin-right: 0.4em;
+            }
+            svg {
+                width: 1em;
+                height: 1em;
+                cursor: pointer;
+                margin-left: 0.5em;
+                border: 1px solid @border-color;
+                // border-radius: 100%;
+                padding: 0.5em;
+                &:not(.stroke) {
+                    fill: @border-color;
+                }
+                &.stroke {
+                    fill: fade(#ffffff, 1%);
+                    stroke: @border-color;
+                    stroke-width: 3;
+                }
+            }
+        }
+
+        img {
+            width: 1.5em;
+            height: 1.5em;
+        }
+        .left img {
+            margin-right: 0.5em;
+        }
+        .right img {
+            margin-right: 0.25em;
+        }
+    }
+}
+div.datas-big {
+    width: 100%;
+
+    & > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5em 0px;
+
+        .left,
+        .right {
+            display: flex;
+            align-items: center;
+        }
+
+        &:not(:last-child) {
+            border-bottom: 1px solid @border-color;
+        }
+
+        div.left {
+            width: 100%;
+
+            div.icon {
+                width: 4em;
+                height: 4em;
+                margin-right: 0.5em;
+            }
+
+            div.information {
+                display: flex;
+                align-items: flex-start;
+                flex-direction: column;
+                width: 100%;
+
+                p {
+                    margin: 0px;
+                }
+
+                & > div {
+                    width: 100%;
+                }
+
+                div.name {
+                    margin: 0px;
+                    padding: 0px;
+                    max-width: none;
+
+                    input {
+                        margin: 0.5em 0px;
+                        padding: 0.5em 0px;
+                        text-align: left;
+                    }
+                }
+
+                div.value {
+                    display: flex;
+                    align-items: center;
+
+                    input, select {
+                        flex: 1;
+                    }
+                    span {
+                        margin-right: 0.5em;
+                    }
+
+                    div.unit {
+                        display: flex;
+
+                        input {
+                            width: 5em;
+                            outline: none;
+                            margin: 0px;
+                            padding: 0px;
+                            font-size: 1em;
+                        }
+
+                        svg {
+                            width: 1.25rem;
+                            height: 1.25rem;
+                            cursor: pointer;
+
+                            path {
+                                fill: @border-color;
+                            }
+                        }
+                    }
+                }
+
+                .can-toggle {
+                    margin-top: 1em;
+                }
+            }
+        }
+
+        div.right {
+            button {
+                width: 4em;
+                height: 4em;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1.25em;
+                border-radius: 100%;
+
+                background: none;
+                border: none;
+
+                svg {
+                    width: 100%;
+                    height: 100%;
+                    stroke: @border-color;
+                    stroke-width: 2px;
+                }
+            }
+        }
+    }
+}
+form, div.buttons {
+    width: 100%;
+    max-width: 500px;
+    margin: 1em auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    p {
+        // margin: 1em 0px;
+        margin-top: 1em;
+        text-align: center;
+    }
+
+    p.description {
+        margin: 0.5em 0px;
+        font-size: 0.8em;
+    }
+
+    button:not(.blank) {
+        background: none;
+        width: 100%;
+        max-width: 400px;
+        padding: 10px;
+        font-size: 18px;
+        margin: 1em auto 0px;
+        border: 1px solid var(--user-color-darken);
+        border-radius: 100px;
+        color: var(--user-color-darken);
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            stroke: currentColor;
+            stroke-width: 3px;
+            margin-right: 0.5em;
+        }
+
+        &:not(:disabled):hover {
+            box-shadow: 0px 0px 2px var(--user-color-darken);
+        }
+
+        &:not(:disabled):active {
+            box-shadow: 0px 0px 5px var(--user-color-darken);
+        }
+
+        &:disabled {
+            filter: ~"grayscale(100%)";
+            cursor: not-allowed;
+        }
+    }
+
+    .error {
+        color: #aa0000;
+    }
+
+    .success {
+        color: #009900;
+    }
+
+    .productReward {
+        display: flex;
+        align-items: center;
+
+        border: none;
+        padding: 0px;
+        font-size: 1.2em;
+        width: 100%;
+        border-bottom: 1px solid #aaa;
+
+        input {
+            margin: 0px 0.5em;
+            padding: 0.5em;
+            border: none;
+            background: none;
+            border-left: 1px solid @border-color;
+            padding-left: 0.5em;
+        }
+        select {
+            padding: 1em 0px;
+            padding-left: 2em;
+            font-size: 1em;
+            border: none;
+            background-size: 2em;
+            background-position: center left;
+            background-repeat: no-repeat;
+            // flex: 1;
+        }
+        input, select {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+    }
+
+    button.deleteConfirm {
+        background-color: #ff0000;
+        color: #ffffff;
+        font-weight: bold;
+        margin-top: 1em;
+
+        &:hover {
+            background-color: #ff0000 !important;
+            text-shadow: 0px 0px 5px #ffffff;
+            box-shadow: 0px 0px 5px #ff0000;
+        }
+
+        &:active {
+            background-color: #ff0000 !important;
+            text-shadow: 0px 0px 5px #ffffff;
+            box-shadow: 0px 0px 5px #ff0000;
+        }
+    }
+
+    input[type="text"], input[type="password"], input[type="number"], select {
+        margin: 0.5em 0px;
+    }
+    textarea {
+        font-size: 1.2em;
+        margin: 1em 0px;
+        padding: 0.5em;
+        width: ~"calc(100% - 1em)";
+    }
+}
+input, select {
+    border: none;
+    padding: 0.75em 0px;
+    font-size: 1.2em;
+    width: 100%;
+    border-bottom: 1px solid @border-color;
+}
+.warning-box {
+    border: 3px dotted #ff0000;
+    border-radius: 20px;
+    margin-top: 1em;
+
+    & > p {
+        color: #ff0000;
+        margin: 1em;
+        font-weight: bold;
+    }
+}
+
+.dialog {
+    div.buttons {
+        @media @pc {
+            flex-direction: row;
+        }
+
+        @media @sp {
+            flex-direction: column;
+            width: 80%;
+        }
+
+        button {
+            margin: 0.5em 1em;
+        }
+    }
+}
+.dialog.deleteDialog {
+    & > .container {
+        @media @pc { width: 70%; }
+        @media @sp { width: 80%; }
+        padding: 1em;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    span {
+        display: block;
+        text-align: center;
+        margin: 1em;
+        font-size: 1.2em;
+    }
+}
+.dialog.changePointDialog {
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1em 3em;
+        @media @sp {
+            width: 60%;
+        }
+    }
+
+    img {
+        width: 6em;
+        height: 6em;
+        margin-top: 1.5em;
+    }
+    p {
+        margin: 1em 0px;
+    }
+    form {
+        justify-content: center;
+        flex-direction: row;
+        @media @sp {
+            flex-direction: column;
+        }
+        margin-top: 0px;
+    }
+    div.value {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    select {
+        margin-left: 1em;
+        padding: 1em 0.5em;
+        font-size: 1.1em;
+    }
+}
+.dialog.changeIconDialog {
+    h3 {
+        margin: 2em 0px;
+        margin-bottom: 1em;
+        text-align: center;
+    }
+    .preset {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0.5em 1em;
+
+        input[type="radio"] {
+            display: none;
+        }
+        & input[type="radio"]:checked + img {
+            border: 2px solid var(--user-color-darken);
+            margin: 0px;
+        }
+        label {
+            width: 25%;
+        }
+        img {
+            width: 100%;
+            cursor: pointer;
+            margin: 2px;
+        }
+    }
+
+    .file {
+        input {
+            margin: 1em 0px;
+            padding: 0px;
+            font-size: 1em;
+            border: none;
+        }
+
+        padding: 1em;
+        border-bottom: 1px solid @border-color;
+    }
+}
+
+section.childList {
+    @media @pc { padding: 1em 5em; }
+    @media @sp { padding: 1em; }
+
+    h3 {
+        margin: 1em 0px;
+    }
+    button.child {
+        display: block;
+        font-size: 1.2em;
+        width: 100%;
+        margin: 0.5em 0px;
+        padding: 1em 1.5em;
+        cursor: pointer;
+        text-align: left;
+
+        background: none;
+        border: none;
+        border-radius: 10em;
+
+        &.add {
+            border: 1px solid @border-color;
+        }
+
+        svg {
+            stroke: currentColor;
+            margin-right: 1em;
+        }
+    }
+
+    .childAccountTitle {
+        margin: 1em;
+    }
+}
+div.registerBanner {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    display: flex;
+
+    p {
+        text-shadow: 0px 0px 10px #fff,
+            0px 0px 10px #fff,
+            0px 0px 10px #fff,
+            0px 0px 10px #fff,
+            0px 0px 10px #fff;
+    }
+    div.buttons {
+        display: flex;
+        flex-direction: row;
+        margin: 0px;
+
+        button {
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            background-color: @sub-color;
+            border-radius: 5px;
+            box-shadow: 0px 0px 3px fade(#000000, 50%);
+            border: none;
+            line-height: 100%;
+            font-size: 1.25em;
+            padding: 0.75em 3em;
+            margin: 0px 1em;
+            cursor: pointer;
+
+            transition: background-color 0.25s;
+            &:hover {
+                background-color: lighten(@sub-color, 5%) !important;
+            }
+
+            svg {
+                fill: transparent;
+                stroke: #000000;
+                stroke-width: 2;
+
+                width: 1em;
+                height: 1em;
+            }
+            &.nextButton svg {
+                margin-left: 0.5em;
+            }
+            &.prevButton svg {
+                margin-right: 0.5em;
+                transform: rotate(180deg);
+            }
+        }
+    }
+
+
+    & > .container {
+        margin: 3em;
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        h3 {
+            font-size: 2em;
+            font-weight: normal;
+        }
+
+        transition: opacity 250ms;
+        &.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page {
+            overflow-y: scroll;
+            max-height: 70%;
+            transition: opacity 250ms;
+            padding-right: 10px;
+            &.hide {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            form {
+                margin: 1em 0px;
+                align-items: flex-start;
+            }
+
+            & > div {
+                margin-top: 2em;
+            }
+
+            &::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+            &::-webkit-scrollbar-thumb {
+                background-color: darken(desaturate(@sub-color, 30%), 20%);
+                border-radius: 5px;
+                box-shadow: inset 3px 3px 3px rgba(255, 255, 255, 0.5);
+            }
+            &::-webkit-scrollbar-track {
+                border-radius: 5px;
+                box-shadow: inset 2px -2px 5px rgba(0, 0, 0, 0.3);
+            }
+            &::-webkit-scrollbar-corner {
+                display: none;
+            }
+        }
+    }
+
+    body.loaded & div.loader {
+        opacity: 1;
+        background: none;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: @sub-color;
+        left: 100%;
+        transform: rotate(20deg) translateX(-5%) translateY(35%);
+        box-shadow: inset 0px 0px 10px fade(#000000, 20%);
+        z-index: -1;
+    }
+}
+form.preset {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    input {
+        display: none;
+    }
+
+    label {
+        display: flex;
+        flex-direction: column;
+
+        border-radius: 20px;
+        box-shadow: 0px 0px 10px fade(#000000, 50%);
+        cursor: pointer;
+
+        margin: 1em;
+
+        .title {
+            background-color: darken(desaturate(@sub-color, 50%), 30%);
+            color: white;
+            padding: 1em;
+            font-size: 1.25em;
+            border-radius: 15px;
+            transition: background-color 0.25s;
+        }
+    }
+    input:checked + label {
+        .title {
+            background-color: darken(@sub-color, 10%);
+        }
+
+        .title::before {
+            font-size: 1em;
+            color: white;
+        }
+    }
+}
+form.products {
+    display: block;
+    overflow-y: scroll;
+
+    label {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        margin: 0.25em 0px;
+
+        input[type="checkbox"] {
+            flex: 0;
+            margin: 0.5em;
+        }
+
+        div.cost {
+            input {
+                margin: 0px;
+                padding: 0px;
+                margin-right: 0.5em;
+            }
+            input[type="number"] {
+                width: 5em;
+            }
+
+            display: flex;
+            align-items: center;
+            margin: 0.5em 0px;
+        }
+    }
+}
+section.childTransactions {
+    div.transactions > div {
+        display: flex;
+        @media @pc { margin: 1em 2em; }
+        @media @sp { margin: 1em 0px; }
+
+        & > div {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid @border-color;
+            width: 100%;
+            @media @pc { margin-left: 2em; }
+            @media @sp { margin-left: 0.5em; }
+        }
+
+        img {
+            width: 5em;
+            height: 5em;
+        }
+    }
+}
+section.childGachaConfig {
+    .gacha-enable-config {
+        margin-top: 3em;
+    }
+    .gacha-limit-value {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        input {
+            width: 50%;
+        }
+    }
+
+    .config {
+        width: 100%;
+    }
+
+    .prize-config {
+        border-top: 2px solid @border-color;
+        border-bottom: 2px solid @border-color;
+        padding: 1em 0px;
+        margin: 1em 0px;
+    }
+    .prize {
+        display: flex;
+        align-items: center;
+        word-break: keep-all;
+
+        input {
+            margin: 0px 0.25em;
+        }
+        input[type="number"] {
+            width: 5em;
+            text-align: center;
+        }
+
+        button {
+            width: 4em;
+            height: 4em;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25em;
+            border-radius: 100%;
+
+            background: none;
+            border: none;
+
+            svg {
+                width: 100%;
+                height: 100%;
+                stroke: @border-color;
+                stroke-width: 2px;
+            }
+        }
+    }
+}
+section.easyLogin {
+    .datas p {
+        margin: 0.5em;
+        text-align: left;
+    }
+    .can-toggle {
+        margin-top: 2em;
+    }
+}
+input[type="checkbox"]:not(:checked) + div > div.cost {
+    display: none;
+}

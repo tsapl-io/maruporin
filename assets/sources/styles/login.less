@@ -1,0 +1,108 @@
+#input-failed_login {
+    display: none;
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+form {
+    @media @sp {
+        margin: 2em 0px;
+    }
+}
+hr {
+    width: 100%;
+    margin: 3em 0px;
+}
+.logo {
+    width: 100%;
+    max-width: 400px;
+    margin: 3em auto;
+}
+.account {
+    input {
+        display: none;
+    }
+    label {
+        display: block;
+        border: 1px solid @border-color;
+        border-radius: 20px;
+        margin: 1em auto;
+        padding: 0.5em 0px;
+        width: 80%;
+        cursor: pointer;
+    }
+    input:checked + label {
+        text-decoration: underline;
+        border: 1px solid @sub-color;
+        background-color: @sub-color;
+        // color: white;
+    }
+}
+.link {
+    margin: 2em 0px;
+}
+div.input-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @media @sp {
+        flex-direction: column;
+        button {
+            margin: 0px;
+        }
+    }
+
+    & > label {
+        margin-left: 10px;
+    }
+    & > input {
+        margin: 10px;
+        padding: 10px;
+        font-size: 15px;
+
+        @media @pc {
+            width: ~"calc(100% - 10em)";
+        }
+        @media @sp {
+            width: 100%;
+        }
+
+        border: 2px solid #e0e0e0;
+        background-color: #fafafa;
+        outline: none;
+
+        &:focus {
+            border: 2px solid @sub-color;
+            background-color: @background-color;
+        }
+        &:disabled {
+            filter: brightness(80%);
+            cursor: not-allowed;
+        }
+    }
+}
+button {
+    background-color: @background-color;
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    margin: 0px 10px;
+    margin-top: 1em;
+    border: 1px solid darken(@sub-color, 20%);
+    border-radius: 10px;
+    color: darken(@sub-color, 20%);
+    cursor: pointer;
+
+    &:not(:disabled):hover {
+        box-shadow: 0px 0px 2px @sub-color;
+    }
+
+    &:not(:disabled):active {
+        box-shadow: 0px 0px 5px @sub-color;
+    }
+
+    &:disabled {
+        filter: ~"grayscale(100%)";
+        cursor: not-allowed;
+    }
+}

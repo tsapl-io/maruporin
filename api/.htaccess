@@ -1,0 +1,12 @@
+RewriteEngine on
+
+RewriteRule ^web/(.*)$ web.php?path=$1 [QSA,L]
+
+Header always set Content-Type "application/json"
+ErrorDocument 401 {"status":"UNAUTHORIZED"}
+ErrorDocument 403 {"status":"FORBIDDEN"}
+ErrorDocument 404 {"status":"NOT_FOUND"}
+ErrorDocument 405 {"status":"METHOD_NOT_ALLOWED"}
+ErrorDocument 409 {"status":"CONFLICT"}
+ErrorDocument 500 {"status":"SERVER_ERROR"}
+ErrorDocument 503 {"status":"SERVICE_UNAVAILABLE"}

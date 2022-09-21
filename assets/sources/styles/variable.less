@@ -1,0 +1,15 @@
+@background-color: #ffffff;
+
+@main-color: #ffcc00;
+@sub-color-lighten: #fef0f9;
+@sub-color: #ffb1c8;
+@sub-color-darken: #65303f;
+@font-color: #000000;
+@border-color: #aaaaaa;
+
+@screen-sm: 600px;
+
+@sp-only-max: (@screen-sm - 1);
+@pc-only-min: @screen-sm;
+@sp: ~"(max-width: @{sp-only-max})";
+@pc: ~"(min-width: @{pc-only-min})";
